@@ -1,0 +1,102 @@
+:root {
+  --ink: #10262e;
+  --quiet: #45606a;
+  --water: #a5d9e8;
+  --deep: #0b5872;
+  --chart: #b3126b;
+  --up: #0a6f9e;
+  --land: #f6e3a4;
+  --serif: "Literata Variable", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 1.0625rem/1.55 var(--serif); }
+h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+fieldset { border: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--chart); outline-offset: 3px; }
+header, .answer, .under, .ground, footer { padding-inline: max(clamp(1rem, 4vw, 2.5rem), calc((100vw - 74rem) / 2)); }
+
+header { padding-top: 1.25rem; }
+.demo { color: var(--quiet); font-size: 1rem; }
+h1 { margin-top: 1.25rem; font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -0.03em; }
+.lead { max-width: 42rem; margin-top: 0.75rem; text-wrap: pretty; }
+fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.75rem; }
+legend { padding: 0 0 0.5rem; font-weight: 700; }
+fieldset label { position: relative; cursor: pointer; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; padding: 0.45rem 0.9rem 0.5rem; border: 1px solid #9db4bc; font-size: 0.9375rem; line-height: 1.35; color: var(--quiet); }
+fieldset b { display: block; font-size: 1rem; color: var(--ink); }
+fieldset label:hover span { border-color: var(--ink); }
+fieldset :checked + span { background: var(--deep); border-color: var(--deep); color: #dff1f6; }
+fieldset :checked + span b { color: #fff; }
+fieldset :focus-visible + span { outline: 3px solid var(--chart); outline-offset: 3px; }
+
+.answer { max-width: none; padding-block: 3rem 1.5rem; font-size: clamp(2rem, 5.2vw, 3.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.025em; text-wrap: balance; }
+.answer:focus { outline: none; }
+
+/* The chart runs from edge to edge, and its water goes on in the section below. */
+.tide { position: relative; height: 360px; overflow: hidden; touch-action: pan-y; }
+.tide svg { display: block; }
+.water { fill: var(--water); }
+.surface { fill: none; stroke: var(--deep); stroke-width: 2.5; }
+.tide circle { fill: var(--deep); stroke: #fff; stroke-width: 2; }
+.border { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 1 5; stroke-linecap: round; }
+.level line { stroke: var(--chart); stroke-width: 2.5; }
+.level text { fill: var(--ink); font-size: 0.9375rem; }
+.level .amount { font-weight: 700; }
+.hair { stroke: var(--deep); stroke-width: 1; }
+.week, .unfinished { fill: var(--ink); font-size: 0.875rem; }
+.unfinished { font-style: italic; fill: var(--quiet); }
+.tip { position: absolute; width: 13rem; padding: 0.5rem 0.75rem; background: var(--ink); color: #fff; font-size: 0.875rem; line-height: 1.4; text-align: center; pointer-events: none; }
+.tip b, .tip span { display: block; }
+.tip b { font-size: 1.125rem; }
+
+.under { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; padding-block: 2rem 4rem; background: var(--water); }
+.words h3 { font-size: 1.0625rem; }
+.words p { margin-bottom: 1.5rem; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 0.5rem; text-align: left; font-weight: 700; }
+th { font-weight: 400; text-align: left; }
+.parts th { width: 12.5rem; padding: 0.3rem 1rem 0.3rem 0; }
+.parts td:nth-child(2) { position: relative; height: 2.5rem; }
+.parts td:last-child { width: 5.5rem; text-align: right; font-weight: 700; }
+.parts i { position: absolute; top: calc(50% - 0.65rem); height: 1.3rem; min-width: 2px; background: var(--deep); }
+.parts .down i { background: var(--chart); }
+.parts .up i { background: repeating-linear-gradient(135deg, var(--up) 0 5px, #fff 5px 7px); }
+.parts .none i { background: var(--quiet); }
+.parts .total th { font-weight: 700; }
+
+.ground { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 4rem; padding-block: 4rem; background: var(--land); }
+.ground h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.ground p { margin-top: 0.75rem; text-wrap: pretty; }
+.ground li { padding: 0.7rem 0; border-bottom: 1px solid #c4a94f; }
+.ground ul { margin-top: 0.5rem; }
+.ground table { margin-top: 1rem; }
+.ground thead th { font-weight: 700; }
+.ground tbody th, .ground td, .ground thead th { padding: 0.45rem 0; border-bottom: 1px solid #c4a94f; }
+.ground td, .ground thead th:not(:first-child) { text-align: right; }
+.ground td b { font-size: 1.25rem; }
+details { margin-top: 1.5rem; }
+summary { width: fit-content; padding: 0.4rem 0; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+
+form { grid-column: 1 / -1; max-width: 46rem; }
+form label { display: block; margin: 1.25rem 0 0.35rem; font-weight: 700; }
+textarea, input[type="date"] { width: 100%; padding: 0.7rem 0.85rem; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 1rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+textarea { display: block; resize: vertical; }
+textarea::placeholder { color: #5b7078; opacity: 1; }
+input[type="date"] { width: 13rem; min-height: 3rem; }
+.row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+button { min-height: 3rem; padding: 0.5rem 1.4rem; border: 0; background: var(--ink); color: #fff; font: 700 1.0625rem/1.2 var(--serif); cursor: pointer; }
+button:hover { background: var(--deep); }
+.problem { min-height: 1.6rem; color: #8a0d52; font-weight: 700; }
+footer { padding-block: 1.75rem 2.5rem; color: var(--quiet); }
+
+@media (max-width: 52rem) {
+  .answer { padding-block: 2.25rem 1rem; }
+  .under, .ground { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .parts th { width: 9rem; padding-right: 0.5rem; line-height: 1.3; }
+  .parts td:last-child { width: 4.75rem; }
+}
