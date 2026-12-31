@@ -1,0 +1,7 @@
+[
+  {"planted":"frequency","accounts":200,"right":198,"no single cause":1,"wrong cause":1},
+  {"planted":"eachPost","accounts":200,"right":196,"no single cause":2,"wrong cause":2},
+  {"planted":"formats","accounts":200,"right":198,"no single cause":1,"wrong cause":1},
+  {"planted":"bigPost","accounts":200,"right":200,"no single cause":0,"wrong cause":0},
+  {"planted":"nothing","accounts":200,"right":186,"no single cause":0,"wrong cause":14}
+]
